@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | ShareBox</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            flex-direction: column; 
+        }
+        .auth-container { 
+            width: 100%; 
+            max-width: 400px; 
+            padding: 2.5rem 2rem; 
+        }
+        .logo-header { 
+            text-align: center; 
+            margin-bottom: 2rem; 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            color: var(--primary); 
+            text-decoration: none;
+            display: block;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <a href="index.html" class="logo-header"><i class="fa-solid fa-box-open"></i> ShareBox</a>
+    
+    <div class="glass-panel auth-container">
+        <h2 id="authTitle" style="text-align: center; margin-bottom: 1.5rem;">Welcome Back</h2>
+        
+        <form id="authForm">
+            <input type="email" id="authEmail" placeholder="Email Address" required>
+            <input type="password" id="authPassword" placeholder="Password" required minlength="6">
+            <button type="submit" id="authSubmitBtn" class="btn-primary w-100">Login</button>
+            
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem;">
+                <span id="preToggleText">Don't have an account?</span> 
+                <span id="toggleAuth" style="color: var(--primary); cursor: pointer; font-weight: 700;">Register</span>
+            </p>
+        </form>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="account.js"></script>
+</body>
+</html>
